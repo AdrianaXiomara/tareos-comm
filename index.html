@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Procesador de Tareos — COMM</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+
+  <div class="page">
+
+    <header class="app-header">
+      <div class="logo-mark"><img src="imagenes/comm-logo.png" alt="COMM" /></div>
+      <div>
+        <h1>Procesador de Tareos</h1>
+        <p>COMM · Sistema de asistencia</p>
+      </div>
+    </header>
+
+    <main class="app-main">
+
+      <!-- Configuración -->
+      <section class="card">
+        <h2 class="card-title">Configuración</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="unidad">Unidad minera</label>
+            <select id="unidad">
+              <option value="NEXA">NEXA</option>
+              <option value="PODEROSA">PODEROSA</option>
+              <option value="HUARON">HUARÓN</option>
+              <option value="VOLCAN">VOLCAN</option>
+              <option value="CORONA">CORONA</option>
+              <option value="SAN_GABAN">SAN GABÁN</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="mes">Mes</label>
+            <select id="mes">
+              <option value="1">Enero</option>
+              <option value="2">Febrero</option>
+              <option value="3">Marzo</option>
+              <option value="4">Abril</option>
+              <option value="5">Mayo</option>
+              <option value="6">Junio</option>
+              <option value="7">Julio</option>
+              <option value="8">Agosto</option>
+              <option value="9">Septiembre</option>
+              <option value="10">Octubre</option>
+              <option value="11">Noviembre</option>
+              <option value="12">Diciembre</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="anio">Año</label>
+            <input type="number" id="anio" value="2026" min="2020" max="2040" />
+          </div>
+        </div>
+        <div class="horario-badge" id="horario-badge">
+          <span class="badge-dot"></span>
+          <span id="horario-text">Horario: 07:00 – 19:00</span>
+        </div>
+      </section>
+
+      <!-- Archivos -->
+      <section class="card">
+        <h2 class="card-title">Archivos de entrada</h2>
+        <div class="files-grid">
+          <div class="form-group">
+            <label>Correo de tareos</label>
+            <label class="file-drop" id="drop-correo" for="input-correo">
+              <div class="file-icon">📄</div>
+              <div class="file-hint">Haz clic o arrastra el archivo</div>
+              <div class="file-name" id="correo-name">Sin archivo seleccionado</div>
+              <input type="file" id="input-correo" accept=".xlsx,.xls" />
+            </label>
+          </div>
+          <div class="form-group">
+            <label>RH NUBE (plantilla)</label>
+            <label class="file-drop" id="drop-rhnube" for="input-rhnube">
+              <div class="file-icon">📋</div>
+              <div class="file-hint">Haz clic o arrastra el archivo</div>
+              <div class="file-name" id="rhnube-name">Sin archivo seleccionado</div>
+              <input type="file" id="input-rhnube" accept=".xlsx,.xls" />
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Botón procesar -->
+      <button class="btn-process" id="btn-process" disabled>
+        Procesar archivos
+      </button>
+
+      <!-- Log + Confirmación + Descargas -->
+      <section class="card" id="results-card" style="display:none;">
+        <h2 class="card-title">Resultado</h2>
+        <div class="log-box" id="log-box" aria-live="polite"></div>
+
+        <!-- Bloque de confirmación inline -->
+        <div class="confirm-block" id="confirm-block" style="display:none;" role="alert">
+          <div class="confirm-icon">⚠</div>
+          <div class="confirm-msg" id="confirm-msg"></div>
+          <div class="confirm-actions">
+            <button class="btn-confirm-no"  id="confirm-no">Cancelar proceso</button>
+            <button class="btn-confirm-yes" id="confirm-yes">Continuar de todas formas</button>
+          </div>
+        </div>
+
+        <div class="downloads" id="downloads" style="display:none;">
+          <a class="btn-download" id="dl-dias" href="#">
+            <span>⬇</span> DÍAS — TAREO COMM.xlsx
+          </a>
+          <a class="btn-download" id="dl-horas" href="#">
+            <span>⬇</span> HORAS — TAREO COMM.xlsx
+          </a>
+        </div>
+
+        <button class="btn-nueva" id="btn-nueva" style="display:none;">
+          ↩ Reiniciar
+        </button>
+      </section>
+
+      <!-- Reporte de errores de DNI -->
+      <section class="card report-card" id="report-card" style="display:none;">
+        <h2 class="card-title">
+          <span class="report-title-icon">⚠</span> Reporte de DNIs con problemas
+        </h2>
+        <p class="report-intro">
+          Los siguientes registros requieren revisión. Los DNIs inválidos fueron omitidos
+          del procesamiento; los duplicados se procesaron usando la primera aparición.
+        </p>
+        <div id="report-body"></div>
+      </section>
+
+    </main>
+
+    <footer class="app-footer">
+      © 2026 COMM — All Rights Reserved
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
